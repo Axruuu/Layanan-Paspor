@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layanan Paspor Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="deco" class="deco"></div>
+<header class="top">
+  <a class="brand" href="#" id="brand">Layanan Paspor</a>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <!-- Masuk / Daftar -->
+  <section id="v-auth" class="view" hidden>
+    <div class="auth">
+      <div class="intro">
+        <p class="eyebrow dash">Imigrasi Wonosobo</p>
+        <h1 class="big">Ajukan paspor tanpa bolak-balik membawa berkas.</h1>
+        <p class="lead">Isi permohonan, pilih kantor imigrasi, dan pantau status paspor Anda dalam satu akun.</p>
+        <ol class="steps"><li><b>01</b> Isi permohonan</li><li><b>02</b> Pilih kantor</li><li><b>03</b> Pantau status</li></ol>
+      </div>
+      <div class="card authcard">
+        <div class="tabs" role="tablist">
+          <button class="tab on" type="button" data-tab="login">Masuk</button>
+          <button class="tab" type="button" data-tab="reg">Daftar</button>
+        </div>
+        <div class="forms">
+        <form id="f-login" novalidate>
+          <h2>Masuk ke akun Anda</h2>
+          <p class="sub">Gunakan email yang terdaftar untuk melanjutkan.</p>
+          <label>Alamat email<input name="email" type="email" placeholder="nama@contoh.id" autocomplete="email" required></label>
+          <label>Kata sandi
+            <span class="pw"><input name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+            <button class="eye" type="button" aria-label="Tampilkan kata sandi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+          </label>
+          <a href="#" class="forgot" id="forgot">Lupa kata sandi?</a>
+          <p class="err" role="alert"></p>
+          <button class="btn full" type="submit">Masuk</button>
+          <p class="hint">Akun petugas untuk demo: petugas@imigrasi.id / petugas123<br>Akun admin untuk demo: admin@imigrasi.id / admin123</p>
+        </form>
+        <form id="f-reg" hidden novalidate>
+          <h2>Buat akun baru</h2>
+          <p class="sub">Daftar untuk mulai mengajukan paspor.</p>
+          <label>Nama lengkap<input name="nama" placeholder="Sesuai KTP" autocomplete="name" required></label>
+          <label>Alamat email<input name="email" type="email" placeholder="nama@contoh.id" autocomplete="email" required></label>
+          <label>Kata sandi (minimal 6 karakter)
+            <span class="pw"><input name="password" type="password" placeholder="Buat kata sandi" autocomplete="new-password" required>
+            <button class="eye" type="button" aria-label="Tampilkan kata sandi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+          </label>
+          <p class="err" role="alert"></p>
+          <button class="btn full" type="submit">Buat akun</button>
+        </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard pemohon -->
+  <section id="v-dash" class="view" hidden>
+    <div class="head">
+      <div>
+        <p class="eyebrow">Akun saya</p>
+        <h1 class="big">Permohonan Saya</h1>
+        <p class="lead">Lihat dan pantau status pengajuan paspor Anda.</p>
+      </div>
+      <button class="btn" type="button" id="btn-new">+ Ajukan paspor baru</button>
+    </div>
+    <div class="subhead"><h2>Riwayat permohonan</h2><span id="count"></span></div>
+    <div id="list-me" class="list"></div>
+  </section>
+
+  <!-- Formulir pengajuan -->
+  <section id="v-form" class="view" hidden>
+    <div class="head"><div><p class="eyebrow">Permohonan baru</p><h1 class="big">Ajukan paspor</h1></div></div>
+    <form id="f-apply" class="card wide" novalidate>
+      <fieldset>
+        <legend>Data pemohon</legend>
+        <div class="grid">
+          <label>Nama lengkap<input name="nama" placeholder="Sesuai KTP" required></label>
+          <label>NIK<input name="nik" inputmode="numeric" maxlength="16" placeholder="Masukkan 16 digit NIK" required></label>
+          <label>Tempat lahir<input name="tempat" placeholder="Masukkan kota atau kabupaten" required></label>
+          <label>Tanggal lahir<input name="tgl" type="date" required></label>
+          <label>Nomor HP<input name="hp" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" required></label>
+          <label>Alamat sesuai KTP<input name="alamat" placeholder="Masukkan alamat lengkap" required></label>
+          <label>Jenis paspor
+            <select name="jenis" required>
+              <option value="" disabled selected hidden>Pilih jenis paspor</option>
+              <option>Paspor biasa</option>
+              <option>Paspor elektronik</option>
+            </select>
+            <small class="fhint">Paspor biasa / Paspor elektronik</small>
+          </label>
+          <label>Masa berlaku
+            <select name="masa" required>
+              <option value="" disabled selected hidden>Pilih masa berlaku</option>
+              <option value="5">5 tahun</option>
+              <option value="10">10 tahun</option>
+            </select>
+            <small class="fhint">5 tahun / 10 tahun</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dokumen persyaratan</legend>
+        <p class="sub">Format PDF, JPG, atau PNG, maksimal 2 MB per file.</p>
+        <div class="grid">
+          <label>KTP<input name="ktp" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>Kartu Keluarga<input name="kk" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+          <label>Akta lahir atau ijazah<input name="akta" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kantor dan jadwal kedatangan</legend>
+        <div class="grid">
+          <label>Kantor imigrasi
+            <select name="kantor" required>
+              <option value="" disabled selected hidden>Pilih kantor imigrasi</option>
+              <option>Kantor Imigrasi Wonosobo</option>
+              <option>Kantor Imigrasi Semarang</option>
+              <option>Kantor Imigrasi Yogyakarta</option>
+              <option>Kantor Imigrasi Purwokerto</option>
+            </select>
+          </label>
+          <label>Tanggal<input name="tanggal" type="date" required></label>
+          <label>Jam
+            <select name="jam" required>
+              <option value="" disabled selected hidden>Pilih jam</option><option>08.00</option><option>09.00</option><option>10.00</option>
+              <option>11.00</option><option>13.00</option><option>14.00</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="err" role="alert"></p>
+      <div class="row">
+        <button class="btn" type="submit">Kirim permohonan</button>
+        <button class="btn ghost" type="button" id="btn-cancel">Batal</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Detail permohonan -->
+  <section id="v-detail" class="view" hidden></section>
+
+  <!-- Panel petugas -->
+  <section id="v-officer" class="view" hidden>
+    <div class="head"><div>
+      <p class="eyebrow">Panel petugas</p>
+      <h1 class="big">Antrean permohonan</h1>
+      <p class="lead">Cari dan tinjau pengajuan paspor di Kantor Imigrasi Wonosobo.</p>
+    </div></div>
+    <div class="card table">
+      <div class="pad">
+        <div class="subhead"><h2>Daftar permohonan</h2><span id="count-all"></span></div>
+        <div class="filters">
+          <label>Cari permohonan<input id="q" type="search" placeholder="Masukkan nomor permohonan atau nama pemohon"></label>
+          <label>Status
+            <select id="fstatus">
+              <option value="">Semua status</option>
+              <option value="p-wait">Menunggu pembayaran</option>
+              <option value="p-proc">Dalam proses</option>
+              <option value="p-done">Selesai</option>
+            </select>
+          </label>
+          <button class="btn" type="button" id="btn-search">Cari</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Nomor permohonan</th><th>Nama pemohon</th><th>Jenis paspor</th><th>Tanggal diajukan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty-all" class="empty" hidden></p>
+    </div>
+  </section>
+
+  <!-- Panel administrator -->
+  <section id="v-admin" class="view" hidden>
+    <div class="head"><div>
+      <p class="eyebrow">Panel administrator</p>
+      <h1 class="big">Data layanan</h1>
+      <p class="lead">Kelola permohonan dan pengguna dari seluruh kantor imigrasi.</p>
+    </div></div>
+    <div id="stats" class="stats"></div>
+    <div class="tabs atabs">
+      <button class="tab on" type="button" data-atab="apps">Permohonan</button>
+      <button class="tab" type="button" data-atab="users">Pengguna</button>
+      <button class="tab" type="button" data-atab="ref">Kantor &amp; Tarif</button>
+    </div>
+
+    <div id="a-apps" class="card table">
+      <div class="pad">
+        <div class="subhead"><h2>Semua permohonan</h2><span id="a-count"></span></div>
+        <div class="filters three">
+          <label>Cari permohonan<input id="a-q" type="search" placeholder="Nomor permohonan atau nama pemohon"></label>
+          <label>Kantor<select id="a-kantor"><option value="">Semua kantor</option></select></label>
+          <label>Status
+            <select id="a-status">
+              <option value="">Semua status</option>
+              <option value="p-wait">Menunggu pembayaran</option>
+              <option value="p-proc">Dalam proses</option>
+              <option value="p-done">Selesai</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Nomor</th><th>Nama pemohon</th><th>Jenis paspor</th><th>Kantor</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="a-rows"></tbody>
+      </table></div>
+      <p id="a-empty" class="empty" hidden></p>
+    </div>
+
+    <div id="a-users" hidden>
+      <div class="card table">
+        <div class="pad"><div class="subhead"><h2>Pengguna</h2><span id="u-count"></span></div></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Permohonan</th><th>Aksi</th></tr></thead>
+          <tbody id="u-rows"></tbody>
+        </table></div>
+      </div>
+      <form id="f-staff" class="card" novalidate>
+        <h2>Tambah petugas</h2>
+        <p class="sub">Petugas baru menangani antrean Kantor Imigrasi Wonosobo.</p>
+        <div class="grid">
+          <label>Nama lengkap<input name="nama" placeholder="Nama petugas" autocomplete="off"></label>
+          <label>Alamat email<input name="email" type="email" placeholder="nama@imigrasi.id" autocomplete="off"></label>
+          <label>Kata sandi (minimal 6 karakter)<input name="password" type="password" placeholder="Buat kata sandi" autocomplete="new-password"></label>
+        </div>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit">Tambah petugas</button>
+      </form>
+    </div>
+
+    <div id="a-ref" hidden>
+      <div class="card table">
+        <div class="pad"><div class="subhead"><h2>Kantor imigrasi</h2></div></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Kantor</th><th>Jumlah permohonan</th></tr></thead>
+          <tbody id="k-rows"></tbody>
+        </table></div>
+      </div>
+      <div class="card table">
+        <div class="pad"><div class="subhead"><h2>Tarif paspor</h2></div></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Jenis paspor</th><th>Masa berlaku</th><th>Biaya</th></tr></thead>
+          <tbody id="t-rows"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
